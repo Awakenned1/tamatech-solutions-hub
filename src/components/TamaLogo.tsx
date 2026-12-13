@@ -51,8 +51,26 @@ export function TamaLogo({ className = "h-10 w-auto" }: TamaLogoProps) {
       <circle cx="32" cy="51" r="2.5" fill="white" />
 
       {/* Short trace lines on horizontal bar ends */}
-      <line x1="11" y1="24.75" x2="15" y2="24.75" stroke="white" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
-      <line x1="49" y1="24.75" x2="53" y2="24.75" stroke="white" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
+      <line
+        x1="11"
+        y1="24.75"
+        x2="15"
+        y2="24.75"
+        stroke="white"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
+      <line
+        x1="49"
+        y1="24.75"
+        x2="53"
+        y2="24.75"
+        stroke="white"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
 
       {/* "Tama" — dark navy */}
       <text

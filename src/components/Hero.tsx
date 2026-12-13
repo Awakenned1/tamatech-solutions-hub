@@ -1,11 +1,9 @@
-import tamaBot from "@/assets/TamaTech Bot.png";
+import tamaBot1000 from "@/assets/tamatech-bot-1000.webp";
+import tamaBot560 from "@/assets/tamatech-bot-560.webp";
 
 export function Hero() {
   return (
-    <section
-      id="top"
-      className="relative bg-gradient-hero text-primary-foreground"
-    >
+    <section id="top" className="relative bg-gradient-hero text-primary-foreground">
       {/* Background decorations */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute inset-0 grid-pattern opacity-20" />
@@ -17,10 +15,8 @@ export function Hero() {
       {/* Main content */}
       <div className="relative z-10 w-full mx-auto max-w-7xl px-5 sm:px-8 lg:px-16 pt-24 sm:pt-28 pb-32 sm:pb-36 lg:pb-40">
         <div className="grid lg:grid-cols-2 gap-6 sm:gap-10 lg:gap-16 items-end">
-
           {/* Left — copy */}
           <div className="flex flex-col gap-4 sm:gap-6 lg:gap-7 pb-8 sm:pb-12 lg:pb-16">
-
             <div className="flex items-center gap-2 sm:gap-3">
               <span className="h-px w-8 sm:w-10 bg-brand-teal flex-shrink-0" />
               <span className="text-brand-teal text-[10px] sm:text-xs uppercase tracking-[0.2em] font-semibold leading-tight">
@@ -44,8 +40,8 @@ export function Hero() {
             </h1>
 
             <p className="text-white/60 text-sm sm:text-base leading-relaxed max-w-sm">
-              From registering your company to building your software and growing
-              your brand — we handle every step under one roof.
+              From registering your company to building your software and growing your brand — we
+              handle every step under one roof.
             </p>
 
             <div className="pt-1">
@@ -56,18 +52,22 @@ export function Hero() {
                 Start a project →
               </a>
             </div>
-
           </div>
 
           {/* Right — bot (shows above text on mobile via order) */}
           <div className="flex items-end justify-center order-first lg:order-last">
             <img
-              src={tamaBot}
+              src={tamaBot1000}
+              srcSet={`${tamaBot560} 560w, ${tamaBot1000} 1000w`}
+              sizes="(min-width: 1024px) 500px, (min-width: 640px) 38vw, 45vw"
+              width={1000}
+              height={1251}
+              fetchPriority="high"
+              decoding="async"
               alt="TamaTech mascot"
               className="w-[45%] sm:w-[38%] lg:w-full lg:max-w-[500px] h-auto animate-bot"
             />
           </div>
-
         </div>
       </div>
 
@@ -80,10 +80,7 @@ export function Hero() {
           className="w-full block"
           style={{ height: "120px" }}
         >
-          <path
-            d="M0,60 C360,120 1080,0 1440,60 L1440,120 L0,120 Z"
-            fill="white"
-          />
+          <path d="M0,60 C360,120 1080,0 1440,60 L1440,120 L0,120 Z" fill="white" />
         </svg>
       </div>
     </section>

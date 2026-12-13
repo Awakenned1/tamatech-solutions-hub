@@ -30,8 +30,7 @@ export function Process() {
             How we work
           </span>
           <h2 className="mt-4 font-display text-4xl md:text-5xl font-bold">
-            From registered to{" "}
-            <span className="text-gradient-brand">fully operational</span>.
+            From registered to <span className="text-gradient-brand">fully operational</span>.
           </h2>
         </div>
 

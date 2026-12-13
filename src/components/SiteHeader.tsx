@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
-import tamaLogo from "@/assets/TamaTechLogo.png";
+import tamaLogo from "@/assets/tamatech-logo.webp";
 import { Menu, X } from "lucide-react";
+import { projects } from "@/data/projects";
 
 const links = [
-  { href: "#top",      label: "Home",     section: "top" },
+  { href: "#top", label: "Home", section: "top" },
   { href: "#services", label: "Services", section: "services" },
-  { href: "#why",      label: "Why Us",   section: "why" },
-  { href: "#process",  label: "Process",  section: "process" },
-  { href: "#contact",  label: "Contact",  section: "contact" },
+  ...(projects.length > 0
+    ? [{ href: "#portfolio", label: "Portfolio", section: "portfolio" }]
+    : []),
+  { href: "#why", label: "Why Us", section: "why" },
+  { href: "#process", label: "Process", section: "process" },
+  { href: "#contact", label: "Contact", section: "contact" },
 ];
 
 export function SiteHeader() {
@@ -15,14 +19,16 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const sections = links.map((l) => document.getElementById(l.section)).filter(Boolean) as HTMLElement[];
+    const sections = links
+      .map((l) => document.getElementById(l.section))
+      .filter(Boolean) as HTMLElement[];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
-      { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+      { rootMargin: "-40% 0px -55% 0px", threshold: 0 },
     );
     sections.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
@@ -41,7 +47,13 @@ export function SiteHeader() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 h-20 flex items-center justify-between">
           {/* Logo */}
           <a href="#top" className="flex items-center flex-shrink-0">
-            <img src={tamaLogo} alt="TamaTech Business Solutions" className="h-14 sm:h-16 w-auto" />
+            <img
+              src={tamaLogo}
+              alt="TamaTech Business Solutions"
+              width={430}
+              height={141}
+              className="h-14 sm:h-16 w-auto"
+            />
           </a>
 
           {/* Desktop nav */}
@@ -75,7 +87,8 @@ export function SiteHeader() {
             <button
               onClick={() => setMenuOpen((v) => !v)}
               className="md:hidden flex items-center justify-center h-10 w-10 rounded-full border border-gray-200 text-gray-600 hover:bg-gray-100 transition"
-              aria-label="Toggle menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -95,9 +108,7 @@ export function SiteHeader() {
                   href={l.href}
                   onClick={() => setMenuOpen(false)}
                   className={`px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-                    isActive
-                      ? "text-white bg-brand-deep"
-                      : "text-gray-700 hover:bg-gray-100"
+                    isActive ? "text-white bg-brand-deep" : "text-gray-700 hover:bg-gray-100"
                   }`}
                 >
                   {l.label}

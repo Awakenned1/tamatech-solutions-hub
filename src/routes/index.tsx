@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Hero } from "@/components/Hero";
 import { ServicesBento } from "@/components/ServicesBento";
+import { Portfolio } from "@/components/Portfolio";
 import { WhyUs } from "@/components/WhyUs";
 import { Process } from "@/components/Process";
 import { ContactCTA } from "@/components/ContactCTA";
@@ -19,6 +20,7 @@ function Index() {
         <Hero />
         <WhyUs />
         <ServicesBento />
+        <Portfolio />
         <Process />
         <ContactCTA />
       </main>

@@ -1,4 +1,13 @@
-import { Code2, ShieldCheck, FileBadge, Cloud, Megaphone, ShoppingCart, Share2, TrendingUp } from "lucide-react";
+import {
+  Code2,
+  ShieldCheck,
+  FileBadge,
+  Cloud,
+  Megaphone,
+  ShoppingCart,
+  Share2,
+  TrendingUp,
+} from "lucide-react";
 
 const groups = [
   {
@@ -71,11 +80,11 @@ export function ServicesBento() {
             What we do
           </span>
           <h2 className="mt-4 font-display text-4xl md:text-5xl font-bold text-foreground">
-            Everything your business{" "}
-            <span className="text-gradient-brand">needs to grow</span>.
+            Everything your business <span className="text-gradient-brand">needs to grow</span>.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            From registering your company and building your software to marketing your brand and selling online — all under one roof.
+            From registering your company and building your software to marketing your brand and
+            selling online — all under one roof.
           </p>
         </div>
 

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import emailjs from "@emailjs/browser";
 import { Mail, Phone, MapPin, Building2, Loader2, CheckCircle2 } from "lucide-react";
 import { EMAILJS_CONFIG } from "@/lib/emailjs-config";
 
@@ -53,12 +52,11 @@ export function ContactCTA() {
     try {
       setStatus("sending");
       setErrorMsg("");
-      await emailjs.send(
-        EMAILJS_CONFIG.serviceId,
-        EMAILJS_CONFIG.templateId,
-        payload,
-        { publicKey: EMAILJS_CONFIG.publicKey },
-      );
+      // Loaded on submit so the email SDK isn't part of the initial page download
+      const { default: emailjs } = await import("@emailjs/browser");
+      await emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, payload, {
+        publicKey: EMAILJS_CONFIG.publicKey,
+      });
       setStatus("sent");
       form.reset();
     } catch (err) {
@@ -99,7 +97,10 @@ export function ContactCTA() {
                         {label}
                       </div>
                       {href ? (
-                        <a href={href} className="text-paper/95 hover:text-brand-teal transition-colors break-words">
+                        <a
+                          href={href}
+                          className="text-paper/95 hover:text-brand-teal transition-colors break-words"
+                        >
                           {value}
                         </a>
                       ) : (
@@ -116,7 +117,13 @@ export function ContactCTA() {
               className="lg:col-span-3 rounded-2xl bg-background/95 text-foreground p-7 shadow-elevated backdrop-blur space-y-4"
             >
               <div className="grid sm:grid-cols-2 gap-4">
-                <Field label="Full name" name="name" placeholder="Jane Doe" required maxLength={100} />
+                <Field
+                  label="Full name"
+                  name="name"
+                  placeholder="Jane Doe"
+                  required
+                  maxLength={100}
+                />
                 <Field label="Company" name="company" placeholder="Acme Inc." maxLength={100} />
               </div>
               <Field
@@ -137,6 +144,8 @@ export function ContactCTA() {
                   className="mt-1.5 w-full rounded-xl border border-input bg-surface px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                 >
                   <option>Custom software</option>
+                  <option>E-commerce store</option>
+                  <option>Digital marketing &amp; ads</option>
                   <option>Business compliance</option>
                   <option>Company registration</option>
                   <option>Something else</option>
@@ -161,7 +170,10 @@ export function ContactCTA() {
                 </p>
               )}
               {status === "sent" && (
-                <p className="flex items-center gap-2 text-sm text-brand-mid font-medium" role="status">
+                <p
+                  className="flex items-center gap-2 text-sm text-brand-mid font-medium"
+                  role="status"
+                >
                   <CheckCircle2 className="h-4 w-4" />
                   Thanks! We'll be in touch within 1 business day.
                 </p>
