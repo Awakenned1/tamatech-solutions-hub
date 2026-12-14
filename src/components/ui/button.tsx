@@ -1,49 +1,93 @@
-import * as React from "react";
-import { Slot } from "@radix-ui/react-slot";
-import { cva, type VariantProps } from "class-variance-authority";
-
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
-  {
-    variants: {
-      variant: {
-        default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
-        outline:
-          "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
-      },
-      size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-8",
-        icon: "h-9 w-9",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  },
-);
+type Variant = "primary" | "accent" | "secondary" | "ghost" | "light" | "outline-light";
+type Size = "sm" | "md" | "lg";
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
-  asChild?: boolean;
+const base =
+  "group inline-flex items-center justify-center gap-2 rounded-full font-medium transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60";
+
+/**
+ * primary: navy pill for light backgrounds.
+ * accent: logo-teal pill with navy text for dark backgrounds (the hero call to action).
+ */
+const variants: Record<Variant, string> = {
+  primary:
+    "bg-navy-900 text-white shadow-[0_8px_24px_-12px_rgb(5_25_58/0.6)] hover:bg-navy-800 focus-visible:outline-azure",
+  accent:
+    "bg-aqua-400 font-semibold text-navy-900 shadow-glow hover:bg-aqua-300 focus-visible:outline-white",
+  secondary:
+    "border border-line bg-white text-ink hover:border-ink/25 hover:bg-surface focus-visible:outline-azure",
+  ghost: "text-ink hover:bg-surface",
+  light: "bg-white text-navy-900 hover:bg-azure-50 focus-visible:outline-white",
+  "outline-light":
+    "border border-white/25 text-white hover:border-white/50 hover:bg-white/5 focus-visible:outline-white",
+};
+
+const sizes: Record<Size, string> = {
+  sm: "h-9 px-4 text-sm",
+  md: "h-11 px-5 text-[0.9375rem]",
+  lg: "h-13 px-7 text-base",
+};
+
+export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string) {
+  return cn(base, variants[variant], sizes[size], className);
 }
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button";
-    return (
-      <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
-    );
-  },
-);
-Button.displayName = "Button";
+type CommonProps = {
+  variant?: Variant;
+  size?: Size;
+  arrow?: boolean;
+  className?: string;
+  children: React.ReactNode;
+};
 
-export { Button, buttonVariants };
+export function ButtonLink({
+  href,
+  variant,
+  size,
+  arrow,
+  className,
+  children,
+  ...rest
+}: CommonProps & { href: string } & Omit<React.ComponentProps<typeof Link>, "href" | "className">) {
+  const external = /^https?:\/\//.test(href);
+  return (
+    <Link
+      href={href}
+      className={buttonClass(variant, size, className)}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      {...rest}
+    >
+      {children}
+      {arrow && (
+        <ArrowRight
+          aria-hidden="true"
+          className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+        />
+      )}
+    </Link>
+  );
+}
+
+export function Button({
+  variant,
+  size,
+  arrow,
+  className,
+  children,
+  ...rest
+}: CommonProps & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "className">) {
+  return (
+    <button className={buttonClass(variant, size, className)} {...rest}>
+      {children}
+      {arrow && (
+        <ArrowRight
+          aria-hidden="true"
+          className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+        />
+      )}
+    </button>
+  );
+}

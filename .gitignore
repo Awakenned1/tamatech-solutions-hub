@@ -1,32 +1,28 @@
+# Dependencies
+node_modules
+
+# Next.js / build output
+.next
+out
+build
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment: secrets live in .env.local (never committed) or in Vercel project settings.
+# The committed .env holds public values only (Supabase URL + publishable key).
+.env*.local
+.env.development
+.env.production
+.vercel
+
 # Logs
 logs
 *.log
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-.output
-.vinxi
-.tanstack/**
-.nitro
-*.local
-
-# Wrangler / Cloudflare
-.wrangler/
-.dev.vars
-
-# Editor directories and files
+# Editor / OS
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
 *.sw?

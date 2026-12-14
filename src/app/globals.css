@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme {
+  /* Navy Trust palette, carried over from the original TamaTech site and logo. */
+  --color-midnight: #04122b;
+  --color-navy-950: #061733;
+  --color-navy-900: #05193a;
+  --color-navy-800: #0f2748;
+  --color-navy-700: #1a395d;
+  --color-navy-600: #234a6f;
+  /* Logo blue. The base shade is for text and icons on white (AA contrast). */
+  --color-azure: #1b6fae;
+  --color-azure-600: #165b90;
+  --color-azure-400: #37a2d6;
+  --color-azure-300: #7cc4ea;
+  --color-azure-100: #d6ebf8;
+  --color-azure-50: #edf6fc;
+  /* Logo teal. aqua-400 is the call-to-action colour; pair it with navy text. */
+  --color-aqua: #0a7476;
+  --color-aqua-500: #14bcbc;
+  --color-aqua-400: #1ad1d1;
+  --color-aqua-300: #7ee5e5;
+  --color-aqua-100: #d2f6f6;
+  --color-aqua-50: #ebfbfb;
+  --color-ink: #0b1a36;
+  --color-muted: #56617a;
+  --color-line: #e2e7f0;
+  --color-surface: #f5f8fc;
+
+  --font-display: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-bot: bot-float 5s ease-in-out infinite, bot-sway 7s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes bot-float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -16px;
+    }
+  }
+  @keyframes bot-sway {
+    0%,
+    100% {
+      rotate: -1.5deg;
+    }
+    50% {
+      rotate: 1.5deg;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-azure text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-azure;
+  }
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@layer components {
+  /* Hero background from the original site: a soft light source top-left on deep navy. */
+  .bg-hero {
+    background-color: var(--color-midnight);
+    background-image:
+      radial-gradient(at 20% 10%, rgb(55 162 214 / 0.18), transparent 50%),
+      radial-gradient(at 80% 0%, rgb(26 209 209 / 0.1), transparent 50%),
+      radial-gradient(ellipse at top left, rgb(30 58 95 / 0.95), rgb(7 20 47) 60%);
+  }
+  /* Blue-to-teal from the logo, for one emphasised phrase per hero. */
+  .text-gradient-brand {
+    background-image: linear-gradient(135deg, #37a2d6, #1ad1d1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-glow {
+    box-shadow: 0 0 48px rgb(26 209 209 / 0.35);
+  }
+
+  /* Long-form content (insights, case studies, legal) */
+  .prose-tt {
+    @apply text-[1.0625rem] leading-8 text-ink/85;
+  }
+  .prose-tt > * + * {
+    @apply mt-5;
+  }
+  .prose-tt h2 {
+    @apply mt-12 text-2xl font-semibold text-ink;
+  }
+  .prose-tt h3 {
+    @apply mt-8 text-xl font-semibold text-ink;
+  }
+  .prose-tt a {
+    @apply font-medium text-azure underline decoration-azure/30 underline-offset-4 hover:decoration-azure;
+  }
+  .prose-tt ul {
+    @apply list-disc space-y-2 pl-6 marker:text-azure;
+  }
+  .prose-tt ol {
+    @apply list-decimal space-y-2 pl-6 marker:text-muted;
+  }
+  .prose-tt strong {
+    @apply font-semibold text-ink;
+  }
+  .prose-tt blockquote {
+    @apply border-l-2 border-azure pl-5 text-ink/75 italic;
+  }
+  .prose-tt code {
+    @apply rounded bg-surface px-1.5 py-0.5 text-[0.9em];
+  }
+  .prose-tt table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+  .prose-tt th,
+  .prose-tt td {
+    @apply border-b border-line px-3 py-2 align-top;
+  }
+}
+
+/* Scroll reveal: progressive enhancement, no JavaScript, and off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
