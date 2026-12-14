@@ -8,31 +8,39 @@ import type { Project } from "@/content/projects";
 import { services } from "@/content/services";
 import { consultationCta, identity, primaryCta, site } from "@/content/site";
 import type { Testimonial } from "@/lib/data/testimonials";
+import { Mascot } from "@/components/sections/mascot";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Eyebrow, Section, SectionHeading } from "@/components/ui/section";
 import { ProjectCard } from "@/components/work/project-card";
 import { cn, formatDate, readingTime } from "@/lib/utils";
 
-/* Brand promise: one statement, no paragraphs. */
+/* Brand promise: one statement, no paragraphs. On large screens TamaBot stands at the bottom
+   right with his head over the hero's curved edge, and the statement keeps clear of him. */
 export function BrandStatement() {
   return (
     <Section tone="surface" className="py-16 sm:py-20">
-      <div className="mx-auto max-w-4xl text-center">
-        <Eyebrow>Who we are</Eyebrow>
-        <p className="mt-6 font-display text-3xl leading-tight font-bold tracking-tight text-balance text-ink sm:text-[2.75rem]">
-          {identity.brandPromise}
-        </p>
-        <Link
-          href="/about"
-          className="group mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-azure hover:text-azure-600"
-        >
-          About TamaTech
-          <ArrowRight
-            aria-hidden="true"
-            className="size-4 transition-transform group-hover:translate-x-0.5"
-          />
-        </Link>
+      <div className="relative lg:pr-[300px]">
+        <div className="mx-auto max-w-4xl text-center">
+          <Eyebrow>Who we are</Eyebrow>
+          <p className="mt-6 font-display text-3xl leading-tight font-bold tracking-tight text-balance text-ink sm:text-[2.75rem]">
+            {identity.brandPromise}
+          </p>
+          <Link
+            href="/about"
+            className="group mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-azure hover:text-azure-600"
+          >
+            About TamaTech
+            <ArrowRight
+              aria-hidden="true"
+              className="size-4 transition-transform group-hover:translate-x-0.5"
+            />
+          </Link>
+        </div>
+
+        {/* Sits in the section's bottom padding, out to the container edge (the image has empty
+            space on its right). z-10 puts him in front of the hero above. */}
+        <Mascot className="pointer-events-none absolute -right-8 -bottom-14 z-10 hidden w-[340px] lg:block" />
       </div>
     </Section>
   );

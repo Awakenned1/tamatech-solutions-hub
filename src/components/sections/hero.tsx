@@ -1,21 +1,26 @@
 import Image from "next/image";
+import { preload } from "react-dom";
 import logoLight from "@/assets/logo-light.webp";
-import bot from "@/assets/tamatech-bot-1000.webp";
 import { primaryCta, site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
+import { HeroVideo } from "@/components/sections/hero-video";
+import { Mascot } from "@/components/sections/mascot";
 
-/** Homepage hero: navy gradient, the mascot on the right and a curved edge into the next section. */
+const video = { src: "/video/landing.mp4", poster: "/video/landing-poster.webp" };
+
+/** Homepage hero: the showreel video behind, the logo and main button, and a curved edge into the next section. */
 export function Hero() {
+  // The poster is the first thing painted in the hero, so fetch it with the page.
+  preload(video.poster, { as: "image", fetchPriority: "high" });
+
   return (
-    <section className="bg-hero relative overflow-hidden text-white">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute top-0 left-0 size-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-azure-400/15 blur-3xl" />
-        <div className="absolute right-0 bottom-0 size-[500px] translate-x-1/3 translate-y-1/3 rounded-full bg-aqua-400/10 blur-3xl" />
-      </div>
+    <section className="relative overflow-hidden bg-black text-white">
+      <HeroVideo src={video.src} poster={video.poster} />
 
       <Container className="relative z-10 pt-12 pb-10 sm:pt-20 sm:pb-10 lg:px-16 lg:pt-24 lg:pb-6">
-        <div className="grid items-end gap-6 sm:gap-10 lg:grid-cols-2 lg:gap-16">
+        {/* On large screens the mascot is no longer here, so the minimum height keeps the video's share of the screen. */}
+        <div className="grid items-end gap-6 sm:gap-10 lg:min-h-[560px] lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col gap-8 pb-8 sm:gap-10 sm:pb-12 lg:self-center lg:pb-0">
             {/* The logo is the page's main heading; its alt text gives the heading its name.
                 The source file is 377px wide, so it can't go much larger without looking soft. */}
@@ -36,21 +41,15 @@ export function Hero() {
             </div>
           </div>
 
-          {/* The mascot sits above the copy on phones. */}
-          <div className="order-first flex items-end justify-center lg:order-last">
-            <Image
-              src={bot}
-              alt="TamaBot, the TamaTech mascot, giving a thumbs up"
-              priority
-              sizes="(min-width: 1024px) 500px, (min-width: 640px) 38vw, 45vw"
-              className="h-auto w-[45%] animate-bot drop-shadow-[0_10px_12px_rgb(4_18_43/0.3)] sm:w-[38%] lg:w-full lg:max-w-[500px]"
-            />
+          {/* The mascot sits above the copy on phones and tablets. On large screens he stands
+              in the brand statement below instead (see BrandStatement). */}
+          <div className="order-first flex items-end justify-center lg:hidden">
+            <Mascot className="w-[32%] sm:w-[26%]" />
           </div>
         </div>
       </Container>
 
-      {/* Curved edge, filled with the next section's background. The content sits in front of
-          it, so on large screens the mascot stands on the crest. */}
+      {/* Curved edge, filled with the next section's background. */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 120"
