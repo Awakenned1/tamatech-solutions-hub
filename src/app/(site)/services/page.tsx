@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { services } from "@/content/services";
 import { FinalCta, Methodology, Packages } from "@/components/sections/home";
 import { PageHero } from "@/components/sections/page-hero";
+import { Showreel } from "@/components/sections/showreel";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Section } from "@/components/ui/section";
@@ -32,6 +33,8 @@ export default function ServicesPage() {
           Book an AI discovery call
         </ButtonLink>
       </PageHero>
+
+      <Showreel />
 
       <Section>
         <ul className="divide-y divide-line border-y border-line">
